@@ -1,0 +1,17 @@
+
+FROM node:alpine AS development
+
+
+WORKDIR /react-app
+
+
+COPY ./package*.json /react-app
+
+RUN npm install
+
+
+COPY . .
+
+# Starting our application
+
+CMD ["npm", "run", "dev", "--", "--host"]
